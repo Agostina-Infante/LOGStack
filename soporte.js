@@ -76,7 +76,7 @@ async function cargarTecnicos() {
         empleados.forEach(emp => {
             if (emp.Nom_E.toLowerCase() !== "sin asignar") {
                 const option = document.createElement("option");
-                option.value = emp.DNI_E;
+                option.value = emp.Nom_E; // Asegura que coincida con ticket.asignado
                 option.textContent = emp.Nom_E;
                 selectAsignado.appendChild(option);
             }
