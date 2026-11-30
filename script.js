@@ -81,19 +81,29 @@ async function registrarTicket(evento) {
     const asunto = document.getElementById("AsuntoInput").value;
     const descripcion = document.getElementById("Desc-Detallada").value;
     let detalleExtra = "General";
+    let urgenciaElegida = "Bajo";
+    let idProyectoSeleccionado = 1;
+
     if (tipoSeleccionado === "Hardware") {
         detalleExtra = "Equipo: " + document.getElementById("Equipos").value;
+        urgenciaElegida=document.getElementById("NivelesHardware").value;
     } else if (tipoSeleccionado === "Desarrollo") {
-        detalleExtra = "Proyecto: " + document.getElementById("proyecto-select").value;
+        const selectProyecto = document.getElementById("selectProyecto");
+        idProyectoSeleccionado = selectProyecto.value || 1;
+        const nombreProyecto = selectProyecto.options[selectProyecto.selectedIndex]?.text || "";
+        detalleExtra = "Proyecto: " + nombreProyecto;
+        urgenciaElegida=document.getElementById("NivelesDesarrollo").value;
     } else if (tipoSeleccionado === "Bugs Producción") {
         detalleExtra = "Stack: " + document.getElementById("Stacks").value;
+        urgenciaElegida=document.getElementById("NivelesBugs").value;
     }
     const datosTicket = {
         tipo: tipoSeleccionado,
         titulo: asunto,
         descripcion: descripcion,
         solicitante: solicitante,
-        detalle: detalleExtra
+        detalle: detalleExtra,
+        urgencia: urgenciaElegida
     };
     const respuesta = await fetch("api/crearTicket.php", {
         method: "POST",
@@ -242,7 +252,7 @@ function limpiarFormularioTicket() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-    const select = document.getElementById('proyecto-select');
+    const select = document.getElementById('selectProyecto');
     if (!select) return;
 
     fetch('api/obtenerProyectos.php')

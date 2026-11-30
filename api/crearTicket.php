@@ -14,7 +14,7 @@ $stmtEmp->execute([$datos["solicitante"]]);
 $empleado = $stmtEmp->fetch();
 $dniEmpleado = $empleado ? $empleado["DNI_E"] : 1; 
 
-$idP = 1;
+$idP = !empty($datos["idProyecto"]) ? (int)$datos["idProyecto"] : 1;
 $urgenciasValidas = ["Bajo", "Medio", "Urgente"];
 $urgencia =in_array($datos["urgencia"]?? "", $urgenciasValidas, true)
     ? $datos["urgencia"]
