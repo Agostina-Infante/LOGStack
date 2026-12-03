@@ -74,46 +74,58 @@ btnBug.addEventListener('click', () => { tipoSeleccionado = "Bugs Producción"; 
 
 const btnRegistrar = document.getElementById("RegistrarTicketBtn");
 btnRegistrar.addEventListener("click", registrarTicket);
+let idProyectoSeleccionado = 1;
 
 async function registrarTicket(evento) {
     evento.preventDefault();
     const solicitante = document.getElementById("Empleado").innerText;
-    const asunto = document.getElementById("AsuntoInput").value;
-    const descripcion = document.getElementById("Desc-Detallada").value;
+    const asunto = document.getElementById("AsuntoInput").value.trim();
+    const descripcion = document.getElementById("Desc-Detallada").value.trim();
+
     let detalleExtra = "General";
     let urgenciaElegida = "Bajo";
     let idProyectoSeleccionado = 1;
 
     if (tipoSeleccionado === "Hardware") {
-        detalleExtra = "Equipo: " + document.getElementById("Equipos").value;
-        urgenciaElegida=document.getElementById("NivelesHardware").value;
+        const equipo = document.getElementById("Equipos").value;
+        detalleExtra = equipo;
+        urgenciaElegida = document.getElementById("NivelesHardware").value;
     } else if (tipoSeleccionado === "Desarrollo") {
         const selectProyecto = document.getElementById("selectProyecto");
-        idProyectoSeleccionado = selectProyecto.value || 1;
+        if (!selectProyecto || !selectProyecto.value) {
+            alert("Seleccione un proyecto.");
+            return;
+        }
+        idProyectoSeleccionado = parseInt(selectProyecto.value, 10);
         const nombreProyecto = selectProyecto.options[selectProyecto.selectedIndex]?.text || "";
-        detalleExtra = "Proyecto: " + nombreProyecto;
-        urgenciaElegida=document.getElementById("NivelesDesarrollo").value;
+        detalleExtra = nombreProyecto;
+        urgenciaElegida = document.getElementById("NivelesDesarrollo").value;
     } else if (tipoSeleccionado === "Bugs Producción") {
-        detalleExtra = "Stack: " + document.getElementById("Stacks").value;
-        urgenciaElegida=document.getElementById("NivelesBugs").value;
+        const stack = document.getElementById("Stacks").value;
+        detalleExtra = stack;
+        urgenciaElegida = document.getElementById("NivelesBugs").value;
     }
+
     const datosTicket = {
         tipo: tipoSeleccionado,
         titulo: asunto,
         descripcion: descripcion,
         solicitante: solicitante,
         detalle: detalleExtra,
-        urgencia: urgenciaElegida
+        urgencia: urgenciaElegida,
+        idProyecto: idProyectoSeleccionado
     };
     const respuesta = await fetch("api/crearTicket.php", {
         method: "POST",
-        headers: {
-            "Content-Type": "application/json"
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify(datosTicket)
     });
+
     const resultado = await respuesta.json();
     alert(resultado.mensaje);
+    if (resultado.exito) {
+        limpiarFormularioTicket();
+    }
 }
 
 /*BOTÓN DE VER TICKETS POR ID (Usuario)-------------------*/
