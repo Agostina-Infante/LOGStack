@@ -27,7 +27,6 @@ if (!$dniModifica) {
 }
 
 try {
-    // 1. Buscar el DNI del técnico asignado (si no es "Sin asignar")
     $dniAsignado = null;
     $nombreMostrar = "Sin asignar";
 
@@ -44,11 +43,9 @@ try {
         $nombreMostrar = $tecnico["Nom_E"];
     }
 
-    // 2. Actualizar urgencia y técnico asignado en la tabla ticket
     $stmtTicket = $pdo->prepare("UPDATE ticket SET Nvl_Urgencia = ?, DNI_E_Asignado = ? WHERE ID_T = ?");
     $stmtTicket->execute([$urgencia, $dniAsignado, $idTicketReal]);
 
-    // 3. Registrar en 'modifica' QUIÉN hizo el cambio (DNI_E_Modifica)
     $sqlModifica = "INSERT INTO modifica (Fecha_Modifica, Hora_modifica, Estado, DNI_E_Modifica, ID_T) 
                     VALUES (CURDATE(), CURTIME(), ?, ?, ?)";
     $stmtModifica = $pdo->prepare($sqlModifica);
