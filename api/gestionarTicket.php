@@ -21,11 +21,8 @@ $urgencia = $datos["urgencia"] ?? "Bajo";
 $asignado = trim($datos["asignado"] ?? "");
 
 try {
-    // 1. Actualizar nivel de urgencia en la tabla ticket
     $stmtTicket = $pdo->prepare("UPDATE ticket SET Nvl_Urgencia = ? WHERE ID_T = ?");
     $stmtTicket->execute([$urgencia, $idTicketReal]);
-
-    // 2. Resolver DNI del empleado a registrar en modifica
     $dniParaGuardar = $datos["dniTecnico"] ?? null;
     $nombreMostrar = $asignado !== "" ? $asignado : "Técnico";
 
@@ -42,7 +39,6 @@ try {
         $nombreMostrar = $tecnico["Nom_E"];
     }
 
-    // 3. Registrar historial de modificación
     $sqlModifica = "INSERT INTO modifica (Fecha_Modifica, Hora_modifica, Estado, DNI_E, ID_T) 
                     VALUES (CURDATE(), CURTIME(), ?, ?, ?)";
     $stmtModifica = $pdo->prepare($sqlModifica);
