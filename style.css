@@ -244,47 +244,6 @@ button{
 
 /*GESTIÓN TÉCNICA -----------------------------------------------------------*/
 
-
-#ContAvisoTE{
-    background-color: rgb(255, 202, 202);
-    border: 1px solid red;
-    border-radius: 15px;
-    padding: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-}
-
-#ContAvisoTE button{
-    color: white;
-    background-color: red;
-    font-weight: bold;
-    display: flex;
-    gap: 10px;
-}
-
-#ContAvisoTE section{
-    display: flex;
-    align-items: center;
-    flex-direction: row;
-}
-
-#ContAvisoTE span{
-    color: red;
-    font-size: 6vh;
-    margin-right: 10px;
-}
-
-#ContAvisoTE h3{
-    color: rgb(122, 31, 31);
-    margin: 0;
-}
-
-#ContAvisoTE p{
-    color: rgb(219, 59, 59);
-    margin: 0;
-}
-
 /*Filtro*/
 
 #FiltroT{
