@@ -234,6 +234,7 @@ function dibujarMisTickets(lista) {
 
 /* LIMPIAR FORMULARIO SIN RECARGAR LA PÁGINA --------------- */
 
+
 const btnNuevoTicket = document.getElementById("NuevoTicket");
 
 if (btnNuevoTicket) {
@@ -241,19 +242,46 @@ if (btnNuevoTicket) {
 }
 
 function limpiarFormularioTicket() {
-    const formulario = document.getElementById("Formulario");
-
     tipoSeleccionado = "Hardware";
     document.querySelectorAll("#Botones button").forEach(btn => btn.classList.remove("activo"));
     if (btnHardware) btnHardware.classList.add("activo");
     if (secHardware) secHardware.style.display = "flex";
     if (secDesarrollo) secDesarrollo.style.display = "none";
     if (secBug) secBug.style.display = "none";
+
+    const asuntoInput = document.getElementById("AsuntoInput");
+    const descInput = document.getElementById("Desc-Detallada");
+    const entregablesInput = document.getElementById("EntregablesInput");
+    const fechaLimiteInput = document.getElementById("FechaLimiteInput");
+    const horasInput = document.getElementById("HorasInput");
+    const comportamientoInput = document.getElementById("ComportamientoInput");
+
+    if (asuntoInput) asuntoInput.value = "";
+    if (descInput) descInput.value = "";
+    if (entregablesInput) entregablesInput.value = "";
+    if (fechaLimiteInput) fechaLimiteInput.value = "";
+    if (horasInput) horasInput.value = "";
+    if (comportamientoInput) comportamientoInput.value = "";
+
+    const equiposSelect = document.getElementById("Equipos");
+    const nivelesHwSelect = document.getElementById("NivelesHardware");
+    const proyectoSelect = document.getElementById("selectProyecto");
+    const nivelesDevSelect = document.getElementById("NivelesDesarrollo");
+    const stacksSelect = document.getElementById("Stacks");
+    const nivelesBugSelect = document.getElementById("NivelesBugs");
+
+    if (equiposSelect) equiposSelect.selectedIndex = 0;
+    if (nivelesHwSelect) nivelesHwSelect.selectedIndex = 0;
+    if (proyectoSelect) proyectoSelect.selectedIndex = 0;
+    if (nivelesDevSelect) nivelesDevSelect.selectedIndex = 0;
+    if (stacksSelect) stacksSelect.selectedIndex = 0;
+    if (nivelesBugSelect) nivelesBugSelect.selectedIndex = 0;
+
     if (nombreUsuario) {
-        const campoSolicitante = document.getElementById("Solicitante") || document.getElementById("Nombre-Empleado");
-        const campoDpto = document.getElementById("Departamento") || document.getElementById("Dpto-Empleado");
-        if (campoSolicitante) campoSolicitante.value = nombreUsuario;
-        if (campoDpto) campoDpto.value = dptoUsuario;
+        const campoSolicitante = document.getElementById("Empleado");
+        const campoDpto = document.getElementById("Departamento");
+        if (campoSolicitante) campoSolicitante.innerText = nombreUsuario;
+        if (campoDpto) campoDpto.innerText = dptoUsuario;
     }
 
     const mensajeRespuesta = document.getElementById("Mensaje-Respuesta");
@@ -262,27 +290,6 @@ function limpiarFormularioTicket() {
         mensajeRespuesta.style.display = "none";
     }
 }
-
-document.addEventListener("DOMContentLoaded", () => {
-    const select = document.getElementById('selectProyecto');
-    if (!select) return;
-
-    fetch('api/obtenerProyectos.php')
-        .then(response => response.json())
-        .then(data => {
-            select.innerHTML = '<option value="">Seleccione un proyecto...</option>';
-            data.forEach(proyecto => {
-                let option = document.createElement('option');
-                option.value = proyecto.ID_P;
-                option.textContent = proyecto.Nom_P;
-                select.appendChild(option);
-            });
-        })
-        .catch(error => {
-            console.error('Error al cargar los proyectos:', error);
-            select.innerHTML = '<option value="">Error al cargar proyectos</option>';
-        });
-});
 
 const btnCerrarSesion = document.getElementById("CerrarSesionBtn");
 if (btnCerrarSesion) {

@@ -15,7 +15,7 @@ if (nombreUsuario) {
             .map(palabra => palabra.charAt(0).toUpperCase())
             .slice(0, 2)
             .join("");
-
+            
         avatarPfp.innerText = iniciales;
     }
 }
@@ -45,12 +45,11 @@ btnCerrarModal.addEventListener("click", () => modalGestion.style.display = "non
 btnCancelarGestion.addEventListener("click", () => modalGestion.style.display = "none");
 
 cargarTickets();
-cargarTecnicos();
 
 async function cargarTickets() {
     const respuesta = await fetch("api/obtenerTickets.php");
     todosLosTickets = await respuesta.json();
-
+    
     const cantidadEstancados = todosLosTickets.filter(t => t.estancado === true).length;
     const avisoBanner = document.getElementById("ContAvisoTE");
     if (cantidadEstancados > 0) {
@@ -61,6 +60,8 @@ async function cargarTickets() {
 
     aplicarFiltros();
 }
+cargarTickets();
+cargarTecnicos();
 
 async function cargarTecnicos() {
     const selectAsignado = document.getElementById("GestionAsignado");
@@ -75,7 +76,7 @@ async function cargarTecnicos() {
         empleados.forEach(emp => {
             if (emp.Nom_E.toLowerCase() !== "sin asignar") {
                 const option = document.createElement("option");
-                option.value = emp.Nom_E;
+                option.value = emp.ID_E;
                 option.textContent = emp.Nom_E;
                 selectAsignado.appendChild(option);
             }
@@ -103,7 +104,7 @@ function aplicarFiltros() {
 function renderizarTickets(listaTickets) {
     const contenedorTickets = document.getElementById("Tickets");
     const textoContador = document.querySelector("#FiltroT p");
-
+    
     textoContador.innerText = `Mostrando ${listaTickets.length} tickets`;
     contenedorTickets.innerHTML = "";
 
@@ -126,14 +127,6 @@ function renderizarTickets(listaTickets) {
                    <span class="material-symbols-outlined">contract_edit</span>Gestionar
                </button>`
             : `<span style="font-size: 13px; color: grey; font-style: italic;">Modo lectura</span>`;
-
-        /* Solo se muestra si el usuario logueado es de Soporte */
-        const modificadoPorHTML = esSoporte
-            ? `<div class="Datos-Ticket-Info-Empleado">
-                   <h5>Modificado por:</h5>
-                   <p>${ticket.modificadoPor}</p>
-               </div>`
-            : "";
 
         const tarjetaHTML = `
             <div class="Ticket">
@@ -158,7 +151,6 @@ function renderizarTickets(listaTickets) {
                         <h5>Detalle / Activo:</h5>
                         <p>${ticket.detalle}</p>
                     </div>
-                    ${modificadoPorHTML}
                 </div>
                 ${avisoEstancado}
                 <hr>
@@ -204,11 +196,10 @@ formGestion.addEventListener("submit", async (evento) => {
 
     const resultado = await respuesta.json();
     alert(resultado.mensaje);
-
+    
     modalGestion.style.display = "none";
     cargarTickets();
 });
-
 const btnCerrarSesion = document.getElementById("CerrarSesionBtn");
 if (btnCerrarSesion) {
     btnCerrarSesion.addEventListener("click", () => {

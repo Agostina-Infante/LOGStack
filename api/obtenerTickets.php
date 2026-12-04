@@ -12,16 +12,15 @@ try {
                 t.ID_P AS id_proyecto,
                 p.Nom_P AS nombre_proyecto,
                 COALESCE(e.Nom_E, 'Desconocido') AS solicitante,
-                COALESCE(e_asig.Nom_E, 'Sin asignar') AS asignado,
                 COALESCE(
-                    (SELECT CONCAT(emp.Nom_E, ' (', DATE_FORMAT(m.Fecha_Modifica, '%d/%m/%Y'), ' ', TIME_FORMAT(m.Hora_modifica, '%H:%i'), ')')
+                    (SELECT emp.Nom_E 
                      FROM modifica m 
-                     JOIN empleados emp ON m.DNI_E_Modifica = emp.DNI_E 
+                     JOIN empleados emp ON m.DNI_E = emp.DNI_E 
                      WHERE m.ID_T = t.ID_T 
                      ORDER BY m.Fecha_Modifica DESC, m.Hora_modifica DESC 
                      LIMIT 1),
-                    'Sin modificaciones'
-                ) AS modificado_por,
+                    'Sin asignar'
+                ) AS asignado,
                 t.Fecha_Creacion,
                 COALESCE(
                     (SELECT m.Estado 
@@ -52,7 +51,6 @@ try {
                 END AS estancado
             FROM ticket t
             LEFT JOIN empleados e ON t.DNI_E = e.DNI_E
-            LEFT JOIN empleados e_asig ON t.DNI_E_Asignado = e_asig.DNI_E
             LEFT JOIN proyectos p ON t.ID_P = p.ID_P
             ORDER BY t.ID_T DESC";
 
@@ -82,18 +80,17 @@ try {
         }
 
         $tickets[] = [
-            "id"             => $fila["id"],
-            "tipo"           => $fila["tipo"],
-            "titulo"         => $titulo,
-            "descripcion"    => $descripcion,
-            "urgencia"       => $fila["urgencia"],
-            "solicitante"    => $fila["solicitante"],
-            "asignado"       => $fila["asignado"],
-            "modificadoPor"  => $fila["modificado_por"],
-            "detalle"        => $detalleFinal,
-            "estancado"      => ((int)$fila["estancado"] === 1),
+            "id"          => $fila["id"],
+            "tipo"        => $fila["tipo"],
+            "titulo"      => $titulo,
+            "descripcion" => $descripcion,
+            "urgencia"    => $fila["urgencia"],
+            "solicitante" => $fila["solicitante"],
+            "asignado"    => $fila["asignado"],
+            "detalle"     => $detalleFinal,
+            "estancado"   => ((int)$fila["estancado"] === 1),
             "Fecha_Creacion" => $fila["Fecha_Creacion"],
-            "estado"         => $fila["estado"]
+            "estado"      => $fila["estado"]
         ];
     }
 

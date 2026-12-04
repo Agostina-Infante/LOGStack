@@ -13,7 +13,7 @@ if (!$datos || empty(trim($datos["titulo"] ?? ""))) {
 try {
     $solicitante = trim($datos["solicitante"] ?? "");
     $stmtEmp = $pdo->prepare("SELECT DNI_E FROM empleados WHERE Nom_E = ?");
-    $stmtEmp->execute([$solicitante]);  
+    $stmtEmp->execute([$solicitante]);
     $empleado = $stmtEmp->fetch();
     $dniEmpleado = $empleado ? $empleado["DNI_E"] : 1111111;
 
